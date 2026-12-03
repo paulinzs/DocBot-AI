@@ -168,26 +168,37 @@
     </div>
 
     <script>
+       
         // Processamento da triagem de sintomas
-        
-    function processarTriagemIA(sintoma) {
-    let sintomaNormalizado = sintoma.toLowerCase();
-    let respostaBot = "";
+        function processarTriagemIA(sintoma) {
+            let sintomaNormalizado = sintoma.toLowerCase();
+            let respostaBot = "";
 
-    // Ticket #102 - Regra de convenio
-    if (
-        sintomaNormalizado.includes("plano") ||
-        sintomaNormalizado.includes("convenio") ||
-        sintomaNormalizado.includes("convênio") ||
-        sintomaNormalizado.includes("unimed")
-    ) {
-        respostaBot = "[CONVÊNIO ACEITO] Encaminhado. Copagamento: R$ 35,00";
-    } else {
-        respostaBot = "[TRIAGEM PADRÃO] Encaminhado para consulta geral. Valor: R$ 150,00";
-    }
+            // Ticket #101 - Emergência médica
+            if (
+                sintomaNormalizado.includes("dor no peito") ||
+                sintomaNormalizado.includes("falta de ar")
+            ) {
+                respostaBot = "[EMERGÊNCIA VERMELHA] Dirija-se ao pronto-socorro. Custo: R$ 0,00";
+            }
 
-    return respostaBot;
-}
+            // Ticket #102 - Convênio médico
+            else if (
+                sintomaNormalizado.includes("plano") ||
+                sintomaNormalizado.includes("convenio") ||
+                sintomaNormalizado.includes("convênio") ||
+                sintomaNormalizado.includes("unimed")
+            ) {
+                respostaBot = "[CONVÊNIO ACEITO] Encaminhado para rede credenciada. Copagamento: R$ 35,00";
+            }
+
+            // Atendimento padrão
+            else {
+                respostaBot = "[TRIAGEM PADRÃO] Encaminhado para consulta geral. Valor: R$ 150,00";
+            }
+
+            return respostaBot;
+        }
 
 
         // Interface do chat
@@ -205,6 +216,7 @@
                 adicionarBolha(resposta, "bot");
             }, 400);
         }
+
 
         function adicionarBolha(texto, tipo) {
             const container = document.getElementById("chatContainer");
