@@ -169,15 +169,39 @@
 
     <script>
         // Processamento da triagem de sintomas
-        function processarTriagemIA(sintoma) {
-            let sintomaNormalizado = sintoma.toLowerCase();
-            let respostaBot = "";
+        
+function processarTriagemIA(sintoma) {
 
-            // Regra inicial de triagem
-            respostaBot = "[TRIAGEM PADRÃO] Encaminhado para consulta geral. Valor: R$ 150,00";
+    let sintomaNormalizado = sintoma.toLowerCase();
 
-            return respostaBot;
-        }
+    let respostaBot = "";
+
+    // Ticket #101 - Emergência médica
+    if (
+        sintomaNormalizado.includes("dor no peito") ||
+        sintomaNormalizado.includes("falta de ar")
+    ) {
+        respostaBot = "[EMERGÊNCIA VERMELHA] Dirija-se ao pronto-socorro. Custo: R$ 0,00";
+    }
+
+    // Ticket #102 - Convênio médico
+    else if (
+        sintomaNormalizado.includes("plano") ||
+        sintomaNormalizado.includes("convenio") ||
+        sintomaNormalizado.includes("convênio") ||
+        sintomaNormalizado.includes("unimed")
+    ) {
+        respostaBot = "[CONVÊNIO ACEITO] Encaminhado para rede credenciada. Copagamento: R$ 35,00";
+    }
+
+    // Atendimento padrão
+    else {
+        respostaBot = "[TRIAGEM PADRÃO] Encaminhado para consulta geral. Valor: R$ 150,00";
+    }
+
+    return respostaBot;
+}
+
 
         // Interface do chat
         function enviarMensagem() {
